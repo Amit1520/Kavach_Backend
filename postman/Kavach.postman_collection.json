@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "Kavach Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {"method": "GET", "url": "http://localhost:8000/health"}
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8000/auth/register",
+        "body": {"mode": "raw", "raw": "{\n  \"username\": \"alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"Password123!\",\n  \"identity_key\": \"base64-identity\",\n  \"signed_prekey\": \"base64-signed-prekey\",\n  \"one_time_prekeys\": [\"base64-prekey-1\", \"base64-prekey-2\"]\n}"}
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8000/auth/login",
+        "body": {"mode": "raw", "raw": "{\n  \"username\": \"alice\",\n  \"password\": \"Password123!\"\n}"}
+      }
+    },
+    {
+      "name": "Fetch Keys",
+      "request": {"method": "GET", "url": "http://localhost:8000/keys/fetch/1"}
+    },
+    {
+      "name": "Send Message (user)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8000/messages/send",
+        "body": {"mode": "raw", "raw": "{\n  \"receiver_id\": 1,\n  \"ciphertext\": \"BASE64CIPHERTEXT==\"\n}"}
+      }
+    },
+    {
+      "name": "Fetch Messages",
+      "request": {"method": "GET", "url": "http://localhost:8000/messages/fetch"}
+    },
+    {
+      "name": "Create Group",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8000/groups/create",
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Test Group\"\n}"}
+      }
+    },
+    {
+      "name": "Add Member",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8000/groups/add-member",
+        "body": {"mode": "raw", "raw": "{\n  \"group_id\": 1,\n  \"user_id\": 1\n}"}
+      }
+    },
+    {
+      "name": "System Check",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:8000/system/check",
+        "body": {"mode": "raw", "raw": "{\n  \"device_id\": \"dev1\",\n  \"ip_address\": \"1.2.3.4\"\n}"}
+      }
+    }
+  ]
+}
+
